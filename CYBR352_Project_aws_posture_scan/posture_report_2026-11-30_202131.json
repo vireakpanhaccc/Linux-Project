@@ -1,0 +1,49 @@
+{
+  "region": "us-east-1",
+  "scanned_at": "2026-11-30 20:21:31 +08",
+  "counts": {
+    "CRITICAL": 0,
+    "HIGH": 2,
+    "MEDIUM": 2,
+    "LOW": 1,
+    "INFO": 1
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "resource": "cybr352-test-165748099",
+      "issue": "S3 Block Public Access configuration is absent",
+      "recommendation": "Enable all four S3 Block Public Access settings"
+    },
+    {
+      "severity": "LOW",
+      "resource": "cybr352-test-165748099",
+      "issue": "S3 bucket versioning is not enabled (status: )",
+      "recommendation": "Enable versioning to recover from overwrites and deletions"
+    },
+    {
+      "severity": "HIGH",
+      "resource": "sg-001f5754c5bd583e7 (cybr352-temp-1076)",
+      "issue": "Inbound tcp port 22 open to 0.0.0.0/0",
+      "recommendation": "Restrict SSH/RDP to a known admin IP or use SSM Session Manager"
+    },
+    {
+      "severity": "INFO",
+      "resource": "sg-001f5754c5bd583e7 (cybr352-temp-1076)",
+      "issue": "Inbound tcp port 443 open to 0.0.0.0/0",
+      "recommendation": "Confirm this public web listener is intended and protected (TLS, WAF)"
+    },
+    {
+      "severity": "MEDIUM",
+      "resource": "vol-087fb4ad80231aa5a",
+      "issue": "EBS volume is not encrypted at rest (state: available, AZ: us-east-1a)",
+      "recommendation": "Snapshot it, copy the snapshot with encryption on, and replace the volume"
+    },
+    {
+      "severity": "MEDIUM",
+      "resource": "account/us-east-1",
+      "issue": "EBS encryption by default is disabled",
+      "recommendation": "Enable EBS encryption by default so new volumes are always encrypted"
+    }
+  ]
+}

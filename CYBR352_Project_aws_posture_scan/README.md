@@ -93,11 +93,11 @@ output in section 4):
 
 | Tool | Version |
 |------|---------|
-| Kali Linux | FILL_KALI |
-| AWS CLI | FILL_AWSCLI |
-| GNU Bash | FILL_BASH |
-| jq | FILL_JQ |
-| ShellCheck | FILL_SHELLCHECK |
+| Kali Linux | Kali GNU/Linux Rolling |
+| AWS CLI | 2.38.1 |
+| GNU Bash | 5.3.15 |
+| jq | 1.8.2 |
+| ShellCheck | 0.11.0 |
 
 **Credentials:** the scanner needs valid AWS credentials in the environment or in
 `~/.aws/credentials`. The AWS Academy sandbox gives **temporary** credentials that
@@ -148,7 +148,39 @@ writes the JSON report):
 
 ```text
 $ ./aws_posture_scan.sh --json; echo "exit=$?"
-FILL_NORMAL_RUN
+[INFO]  preflight OK: credentials valid, region us-east-1
+[INFO]  Checking S3 buckets...
+[INFO]  Inspecting S3 bucket: cybr352-test-165748099
+[INFO]  Checking security groups in us-east-1...
+[INFO]  Checking EBS encryption in us-east-1...
+
+=========== AWS Security Posture Report ===========
+Region: us-east-1    Scanned: 2026-11-30 20:21:31 +08
+CRITICAL:0  HIGH:2  MEDIUM:2  LOW:1  INFO:1
+
+HIGH      cybr352-test-165748099
+          Issue: S3 Block Public Access configuration is absent
+          Fix:   Enable all four S3 Block Public Access settings
+HIGH      sg-001f5754c5bd583e7 (cybr352-temp-1076)
+          Issue: Inbound tcp port 22 open to 0.0.0.0/0
+          Fix:   Restrict SSH/RDP to a known admin IP or use SSM Session Manager
+MEDIUM    vol-087fb4ad80231aa5a
+          Issue: EBS volume is not encrypted at rest (state: available, AZ: us-east-1a)
+          Fix:   Snapshot it, copy the snapshot with encryption on, and replace the volume
+MEDIUM    account/us-east-1
+          Issue: EBS encryption by default is disabled
+          Fix:   Enable EBS encryption by default so new volumes are always encrypted
+LOW       cybr352-test-165748099
+          Issue: S3 bucket versioning is not enabled (status: )
+          Fix:   Enable versioning to recover from overwrites and deletions
+INFO      sg-001f5754c5bd583e7 (cybr352-temp-1076)
+          Issue: Inbound tcp port 443 open to 0.0.0.0/0
+          Fix:   Confirm this public web listener is intended and protected (TLS, WAF)
+
+Verdict: FINDINGS PRESENT - review the items above
+[INFO]  Report saved to posture_report_2026-11-30_202131.log
+[INFO]  JSON report saved to posture_report_2026-11-30_202131.json
+exit=1
 ```
 
 **Error case** (no AWS credentials available):
@@ -157,14 +189,33 @@ FILL_NORMAL_RUN
 $ env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN \
     AWS_SHARED_CREDENTIALS_FILE=/dev/null AWS_CONFIG_FILE=/dev/null \
     ./aws_posture_scan.sh; echo "exit=$?"
-FILL_ERROR_RUN
+[ERROR] AWS credentials are missing or expired.
+[ERROR] Fix: Start Lab > AWS Details > AWS CLI, then export AWS_ACCESS_KEY_ID,
+[ERROR] AWS_SECRET_ACCESS_KEY and AWS_SESSION_TOKEN again in this terminal.
+exit=2
 ```
 
 **Usage error** (unknown option):
 
 ```text
 $ ./aws_posture_scan.sh --bogus; echo "exit=$?"
-FILL_USAGE_RUN
+[ERROR] Unknown option: --bogus
+Usage: aws_posture_scan.sh [options]
+
+Audits one AWS region for S3, security-group and EBS misconfigurations
+and prints a risk-ranked report. Read-only.
+
+Options:
+  -h, --help             show this help and exit
+  -r, --region REGION    region to scan (default: AWS_REGION, then
+                         AWS_DEFAULT_REGION, then us-east-1)
+      --json             also write posture_report_<timestamp>.json
+
+Exit codes:
+  0  scan finished, no findings
+  1  scan finished, findings present (any severity)
+  2  usage, dependency, credential or runtime error
+exit=2
 ```
 
 Screenshots of live runs are in `assets/screenshots/`:
