@@ -54,8 +54,8 @@ developed and tested in an AWS Academy Cloud Architecting sandbox on Kali Linux.
 - Read-only: the scanner never creates, changes or deletes AWS resources.
 - Severities follow the fixed rules in the table above; they are not a full risk
   assessment.
-- [FILL IN after testing, or delete this line: anything the lab did not allow,
-  for example "a public bucket policy could not be created in the lab"]
+- New S3 buckets already report SSE-S3 default encryption, so the S3 encryption
+  check produced no finding in the lab demo (see the note above).
 
 **Team:**
 
@@ -148,39 +148,7 @@ writes the JSON report):
 
 ```text
 $ ./aws_posture_scan.sh --json; echo "exit=$?"
-[INFO]  preflight OK: credentials valid, region us-east-1
-[INFO]  Checking S3 buckets...
-[INFO]  Inspecting S3 bucket: cybr352-test-165748099
-[INFO]  Checking security groups in us-east-1...
-[INFO]  Checking EBS encryption in us-east-1...
-
-=========== AWS Security Posture Report ===========
-Region: us-east-1    Scanned: 2026-11-30 20:21:31 +08
-CRITICAL:0  HIGH:2  MEDIUM:2  LOW:1  INFO:1
-
-HIGH      cybr352-test-165748099
-          Issue: S3 Block Public Access configuration is absent
-          Fix:   Enable all four S3 Block Public Access settings
-HIGH      sg-001f5754c5bd583e7 (cybr352-temp-1076)
-          Issue: Inbound tcp port 22 open to 0.0.0.0/0
-          Fix:   Restrict SSH/RDP to a known admin IP or use SSM Session Manager
-MEDIUM    vol-087fb4ad80231aa5a
-          Issue: EBS volume is not encrypted at rest (state: available, AZ: us-east-1a)
-          Fix:   Snapshot it, copy the snapshot with encryption on, and replace the volume
-MEDIUM    account/us-east-1
-          Issue: EBS encryption by default is disabled
-          Fix:   Enable EBS encryption by default so new volumes are always encrypted
-LOW       cybr352-test-165748099
-          Issue: S3 bucket versioning is not enabled (status: )
-          Fix:   Enable versioning to recover from overwrites and deletions
-INFO      sg-001f5754c5bd583e7 (cybr352-temp-1076)
-          Issue: Inbound tcp port 443 open to 0.0.0.0/0
-          Fix:   Confirm this public web listener is intended and protected (TLS, WAF)
-
-Verdict: FINDINGS PRESENT - review the items above
-[INFO]  Report saved to posture_report_2026-11-30_202131.log
-[INFO]  JSON report saved to posture_report_2026-11-30_202131.json
-exit=1
+FILL_NORMAL_RUN
 ```
 
 **Error case** (no AWS credentials available):

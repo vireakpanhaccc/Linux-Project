@@ -235,8 +235,10 @@ s3_check_versioning() {
         return 2
     fi
 
-    # A never-versioned bucket returns {} with no Status field
+    # A never-versioned bucket has no Status field. AWS CLI v2 then prints
+    # nothing at all (not even {}), so jq prints nothing: default to Disabled.
     status=$(jq -r '.Status // "Disabled"' <<< "$versioning_json")
+    status="${status:-Disabled}"
 
     if [[ "$status" != "Enabled" ]]; then
         add_finding "LOW" "$bucket" \
