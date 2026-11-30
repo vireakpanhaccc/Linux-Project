@@ -8,9 +8,9 @@ set -euo pipefail
 # Audits S3 buckets, security groups and EBS volumes in one region and
 # prints a risk-ranked report. Read-only: it never changes anything in AWS.
 #
-# Team:  Panha (Member 1: framework, preflight, report)
-#        Tithya (Member 2: S3 checks)
-#        Kimhorng (Member 3: security-group and EBS checks)
+# Team:  Vireakpanha CHAMROEUN, 2024033 (Member 1: framework, preflight, report)
+#        Narithtithya PANG, 2024075 (Member 2: S3 checks)
+#        Kimhorng PRAK, 2024027 (Member 3: security-group and EBS checks)
 # Usage: ./aws_posture_scan.sh [-h] [-r REGION] [--json]
 # Exit:  0 = no findings, 1 = findings present, 2 = usage/dependency/credential error
 

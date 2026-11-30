@@ -61,9 +61,9 @@ developed and tested in an AWS Academy Cloud Architecting sandbox on Kali Linux.
 
 | Name | Student ID | Role |
 |------|------------|------|
-| [FILL IN: Panha's full name] | [FILL IN: ID] | Member 1 · framework, preflight, report engine, README |
-| [FILL IN: Tithya's full name] | [FILL IN: ID] | Member 2 · S3 checks |
-| [FILL IN: Kimhorng's full name] | [FILL IN: ID] | Member 3 · security-group and EBS checks |
+| Vireakpanha CHAMROEUN | 2024033 | Member 1 · framework, preflight, report engine, README |
+| Narithtithya PANG | 2024075 | Member 2 · S3 checks |
+| Kimhorng PRAK | 2024027 | Member 3 · security-group and EBS checks |
 
 ## 2. Dependencies
 
