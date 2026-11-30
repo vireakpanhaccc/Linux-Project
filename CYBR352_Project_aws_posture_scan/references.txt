@@ -1,0 +1,22 @@
+References - AWS Cloud Security Posture Scanner (CYBR 352)
+
+GNU Bash Reference Manual (man bash)
+  https://www.gnu.org/software/bash/manual/
+AWS CLI Command Reference (s3api, ec2, sts)
+  https://docs.aws.amazon.com/cli/latest/reference/
+AWS CLI environment variables (AWS_REGION, AWS_DEFAULT_OUTPUT, AWS_PAGER)
+  https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html
+jq Manual
+  https://jqlang.github.io/jq/manual/
+Amazon S3 Block Public Access
+  https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+Amazon S3 default encryption FAQ
+  https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html
+Amazon EBS encryption
+  https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+Security group rules
+  https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+ShellCheck
+  https://www.shellcheck.net/
+CIS Amazon Web Services Foundations Benchmark
+Prowler and ScoutSuite (existing open-source posture scanners)
