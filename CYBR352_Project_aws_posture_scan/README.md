@@ -148,7 +148,39 @@ writes the JSON report):
 
 ```text
 $ ./aws_posture_scan.sh --json; echo "exit=$?"
-FILL_NORMAL_RUN
+[INFO]  preflight OK: credentials valid, region us-east-1
+[INFO]  Checking S3 buckets...
+[INFO]  Inspecting S3 bucket: cybr352-test-107629605
+[INFO]  Checking security groups in us-east-1...
+[INFO]  Checking EBS encryption in us-east-1...
+
+=========== AWS Security Posture Report ===========
+Region: us-east-1    Scanned: 2026-11-30 20:56:12 +08
+CRITICAL:0  HIGH:2  MEDIUM:2  LOW:1  INFO:1
+
+HIGH      cybr352-test-107629605
+          Issue: S3 Block Public Access configuration is absent
+          Fix:   Enable all four S3 Block Public Access settings
+HIGH      sg-0273f05bc160594a8 (cybr352-temp-29008)
+          Issue: Inbound tcp port 22 open to 0.0.0.0/0
+          Fix:   Restrict SSH/RDP to a known admin IP or use SSM Session Manager
+MEDIUM    vol-05ec6d67988d98efb
+          Issue: EBS volume is not encrypted at rest (state: available, AZ: us-east-1a)
+          Fix:   Snapshot it, copy the snapshot with encryption on, and replace the volume
+MEDIUM    account/us-east-1
+          Issue: EBS encryption by default is disabled
+          Fix:   Enable EBS encryption by default so new volumes are always encrypted
+LOW       cybr352-test-107629605
+          Issue: S3 bucket versioning is not enabled (status: Disabled)
+          Fix:   Enable versioning to recover from overwrites and deletions
+INFO      sg-0273f05bc160594a8 (cybr352-temp-29008)
+          Issue: Inbound tcp port 443 open to 0.0.0.0/0
+          Fix:   Confirm this public web listener is intended and protected (TLS, WAF)
+
+Verdict: FINDINGS PRESENT - review the items above
+[INFO]  Report saved to posture_report_2026-11-30_205612.log
+[INFO]  JSON report saved to posture_report_2026-11-30_205612.json
+exit=1
 ```
 
 **Error case** (no AWS credentials available):
